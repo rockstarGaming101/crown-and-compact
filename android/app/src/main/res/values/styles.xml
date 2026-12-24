@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_medieval">#18262E</color>
+
+    <style name="Base.Theme.CrownAndCompact" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/bg_medieval</item>
+        <item name="android:colorBackground">@color/bg_medieval</item>
+    </style>
+
+    <style name="Theme.CrownAndCompact" parent="Base.Theme.CrownAndCompact" />
+</resources>
