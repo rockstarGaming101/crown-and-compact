@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+    font-family: var(--font-sans);
+    background-color: #162834;
+    color: #f3ead8;
+  }
+
+  button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-body {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom warm parchment scrollbar for diplomacy/ledger sheets */
+.scroll-medieval::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-medieval::-webkit-scrollbar-track {
+  background: rgba(24, 20, 16, 0.25);
+}
+.scroll-medieval::-webkit-scrollbar-thumb {
+  background: rgba(196, 158, 92, 0.45);
+  border-radius: 999px;
+}
+.scroll-medieval::-webkit-scrollbar-thumb:hover {
+  background: rgba(196, 158, 92, 0.7);
+}
+
+@keyframes title-pan {
+  0% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1.2%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+}
+
+.animate-title-pan {
+  animation: title-pan 32s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes ember-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(28px, -110px, 0) scale(0.3);
+    opacity: 0;
+  }
+}
+
+.ember-mote {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 226, 138, 0.95) 0%, rgba(235, 132, 42, 0.55) 55%, rgba(235, 132, 42, 0) 100%);
+  animation: ember-drift linear infinite;
+  will-change: transform, opacity;
+}
+
+.m2-panel {
+  background: linear-gradient(180deg, rgba(28, 22, 16, 0.96) 0%, rgba(16, 12, 9, 0.98) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 212, 132, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    0 18px 48px rgba(0, 0, 0, 0.65);
+}
+
+.m2-bevel {
+  box-shadow:
+    inset 0 1px 0 rgba(245, 214, 138, 0.30),
+    inset 0 0 0 1px rgba(196, 158, 92, 0.16),
+    0 6px 20px rgba(0, 0, 0, 0.42);
+}
+
+.m2-btn-gold {
+  background: linear-gradient(180deg, #deb152 0%, #b5862e 52%, #92681f 100%);
+  color: #140f08;
+  border: 1px solid rgba(250, 226, 160, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 204, 0.58),
+    0 6px 18px rgba(0, 0, 0, 0.52);
+  transition: filter 160ms ease, transform 120ms ease;
+}
+
+.m2-btn-gold:hover {
+  filter: brightness(1.08);
+}
+
+.m2-btn-gold:active {
+  transform: translateY(1px);
+}
+
+.m2-vignette {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 42%, rgba(8, 6, 4, 0.62) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-title-pan,
+  .ember-mote {
+    animation: none;
+  }
+}
+

@@ -1,0 +1,6 @@
+{
+  "name": "Crown & Compact",
+  "description": "Real-time 2D isometric medieval grand strategy and tactical battle game with deep Total War-style diplomacy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
